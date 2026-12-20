@@ -1,0 +1,13 @@
+{
+  "title": "The Evil Within",
+  "title_id": "425307F4",
+  "version": "0.0.0.1",
+  "discs": {
+    "1": {
+      "media_id": "32232F34",
+      "executables": {
+        "default.xex": "3f8fa3e6212ebcfcdcab8ac834aced99ed6a9cab45d8e8e698f0ddc2347013bc"
+      }
+    }
+  }
+}
