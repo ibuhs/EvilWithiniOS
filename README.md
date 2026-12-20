@@ -20,7 +20,7 @@ ReXGlue translates the game's executable. The app reads levels, movies and sound
 
 - One unattended Mac session crashed in the engine's [job queue](#job-queue) a few seconds after the title had loaded. Memory barriers were added there afterwards. The crash was seen once, so the cause is inferred from the code.
 - The story has not been played through. Chapters were opened by command, not completed.
-- Memory on the Mac is about 2.7 GB in a chapter and grows by about 50 MB with each further chapter in the same session; six chapters in a row peaked at 3.6 GB. Closing and reopening the app between long sessions frees it.
+- Memory on the Mac is about 2.7 GB in a chapter and grows by about 50 MB with each further chapter in the same session; five or six chapters in a row peaked at 3.6 to 3.8 GB. Closing and reopening the app between long sessions frees it.
 
 ## How it works
 
@@ -183,7 +183,7 @@ The runtime limits a title to 480 MiB by default. Two Mac sessions ran into that
 
 ### Shader compilation
 
-The driver compiles each new shader before its first draw and builds every recorded pipeline at launch behind a **Preparing shaders** screen. The private recording made on the Mac holds 342 shaders and 792 pipelines. The last six chapters added 80 pipelines together, so most places share the same ones. An effect that was not recorded pauses the game once, the first time it appears.
+The driver compiles each new shader before its first draw and builds every recorded pipeline at launch behind a **Preparing shaders** screen. The private recording made on the Mac holds 347 shaders and 806 pipelines. A second pass through five chapters on foot added 14, so most places share the same ones. An effect that was not recorded pauses the game once, the first time it appears.
 
 ### Opening any chapter
 
