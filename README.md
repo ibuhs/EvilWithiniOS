@@ -15,7 +15,7 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 | Area | Observed behavior |
 | --- | --- |
 | macOS | Title, menus, New Game into the opening, and a checkpoint save continued after a relaunch. 13 chapters were opened by a script that moves through each one and starts its enemies and cutscenes; chapter 12 was opened by hand |
-| iPhone Duo | Installed with its disc image; not opened |
+| iPhone Duo | One session of 100 seconds with version 1, from launch into play: 28.0 to 29.9 FPS, no crash, but scenery flickered. Version 2 changes the [visibility queries](#visibility-queries) behind that; the fix was measured on the Mac |
 | Disc | The executable's hash verified |
 
 ### Known issues
@@ -156,8 +156,9 @@ The game runs at 30 frames per second on the console and is held to that here.
 | Device | Conditions | Result |
 | --- | --- | --- |
 | Apple Silicon Mac | 531 windows of 300 frames, 13 chapters driven by a script, with about a dozen other games and builds running at the same time | 103 windows at the 30 FPS cap; GPU at most 14% busy |
+| iPhone Duo | Version 1, first launch, 8 windows of 300 frames from the title into play, thermal state 1 | 28.0 to 29.9 FPS, mean 29.2; GPU up to 76% busy; 1.8 GB of memory at most, 2.1 GB left; recorded shaders built in 7.0 s |
 
-The Mac was overloaded throughout, so the windows below the cap say nothing about the game's own speed.
+The Mac was overloaded throughout, so the windows below the cap say nothing about the game's own speed. Version 1 on the phone guessed its visibility queries; version 2 waits for them, which can cost some speed.
 
 ## Technical notes
 
@@ -174,6 +175,10 @@ After writing a save, the game opens the finished container once more to confirm
 ### Waiting for the GPU
 
 The Direct3D library in the game checks whether the GPU has caught up with `sub_8263D1A8` and calls it again at once while the answer is "not yet". The hook yields to other threads for the first millisecond of a wait and then sleeps 0.1 ms between checks.
+
+### Visibility queries
+
+The engine asks the GPU which parts of a scene are visible and draws only those. The renderer's default on iOS answers with a guess and corrects it later, so on the phone buildings, cars and the player vanished for single frames. The app now passes `--occlusion_query=strict`, which waits for the real answer. On the Mac, 20 to 24 pictures were taken in each of two chapters, standing still and turning. With guessed answers up to 14,799 of 57,600 pixels blinked between neighbouring pictures; with real ones at most 240.
 
 ### Job queue
 

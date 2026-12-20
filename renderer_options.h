@@ -15,6 +15,9 @@ inline void ConfigureShaders(bool background = kBackgroundByDefault) {
   std::string options = "--async_shader_compilation=";
   options += background ? "true" : "false";
   options += " --metal_prebuild_stored_pipelines=true";
+  // The game draws only what its occlusion queries report as visible. The iOS
+  // default, "fast", guesses, and whole scenes blink out for single frames.
+  options += " --occlusion_query=strict";
   if (const char* given = std::getenv("REX_METAL_OPTIONS"); given && *given) {
     options += std::string(" ") + given;
   }
